@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/SashaBusinaro/ha-deadband-filter/compare/v1.0.2...v2.0.0) (2026-12-14)
+
+
+### ⚠ BREAKING CHANGES
+
+* Default threshold combination mode when both delta and percentage are configured is now all (AND / max(delta, %)) instead of OR. Volatile last_published_time, last_published_value, and suppressed_updates attributes have been removed from extra_state_attributes (available on demand via Diagnostics). Config entries now read filter thresholds exclusively from entry.options.
+
+### Features
+
+* default threshold mode to all, streamline attributes, and fix runtime bugs ([421a3ea](https://github.com/SashaBusinaro/ha-deadband-filter/commit/421a3ea82de9da79dec0309aed88a265805b81e1))
+
 ## [1.0.2](https://github.com/SashaBusinaro/ha-deadband-filter/compare/v1.0.1...v1.0.2) (2026-09-03)
 
 
