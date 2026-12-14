@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/SashaBusinaro/ha-deadband-filter/compare/v2.0.0...v2.0.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* only attach source device entry for config entry entities ([ba8dcf4](https://github.com/SashaBusinaro/ha-deadband-filter/commit/ba8dcf4cbbc4af2c0f9fbddb9f668495fd8e0e86))
+
 ## [2.0.0](https://github.com/SashaBusinaro/ha-deadband-filter/compare/v1.0.2...v2.0.0) (2026-12-14)
 
 
