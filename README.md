@@ -39,7 +39,7 @@ It **reduces database writes to SQLite by 90–95%** by eliminating background j
   - **Heartbeat timeout ($\Delta t$)**: Always evaluated in **OR** with value thresholds — forces a publication if no update has occurred for a preset duration (e.g. 5 minutes).
   - **Availability tracking**: Transitions between available and unavailable/unknown immediately mirror the source.
 - **Automatic Metadata Inheritance & Device Linking (LTS Ready)**:
-  - Automatically links to the source entity's Home Assistant device.
+  - Automatically links to the source entity's Home Assistant device (for UI config entries).
   - Inherits `unit_of_measurement`, `device_class`, `state_class`, and `icon`, and restores state in native units across restarts.
 - **Dual Configuration & Diagnostics**: Setup via **YAML** or via the **UI Helpers** interface with runtime reconfiguration via Options Flow and downloadable Home Assistant Diagnostics.
 

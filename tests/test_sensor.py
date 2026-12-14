@@ -186,26 +186,20 @@ def test_sensor_init_from_entity_registry_name() -> None:
     assert sensor.unique_id == "custom_uid"
 
 
-def test_sensor_init_links_device_entry() -> None:
-    """Test sensor links to the source entity's device entry."""
+def test_sensor_init_does_not_attach_device_without_config_entry() -> None:
+    """Test standalone/YAML sensor init does not attach device_entry."""
     hass = MagicMock()
     hass.states.get.return_value = None
-    fake_device = MagicMock()
 
-    with patch(
-        "custom_components.deadband_filter.sensor.async_entity_id_to_device",
-        return_value=fake_device,
-    ) as mock_link:
-        sensor = DeadbandFilterSensor(
-            hass=hass,
-            source_entity_id="sensor.shelly_power",
-            custom_name=None,
-            unique_id="entry_1",
-            options=DeadbandFilterOptions(delta=10.0),
-        )
+    sensor = DeadbandFilterSensor(
+        hass=hass,
+        source_entity_id="sensor.shelly_power",
+        custom_name=None,
+        unique_id=None,
+        options=DeadbandFilterOptions(delta=10.0),
+    )
 
-    mock_link.assert_called_once_with(hass, "sensor.shelly_power")
-    assert sensor.device_entry is fake_device
+    assert sensor.device_entry is None
 
 
 def test_sensor_init_from_entity_registry_original_name() -> None:
@@ -605,18 +599,32 @@ async def test_async_setup_entry_and_platform() -> None:
         CONF_MODE: MODE_ALL,
         CONF_PRECISION: 1.0,
     }
+    fake_device = MagicMock()
     added_entry: list = []
-    await async_setup_entry(hass, entry, added_entry.extend)
+    with patch(
+        "custom_components.deadband_filter.sensor.async_entity_id_to_device",
+        return_value=fake_device,
+    ) as mock_link:
+        await async_setup_entry(hass, entry, added_entry.extend)
+
+    mock_link.assert_called_once_with(hass, "sensor.power")
     assert len(added_entry) == 1
     assert added_entry[0].unique_id == "entry_abc"
     assert added_entry[0]._options.precision == 1
+    assert added_entry[0].device_entry is fake_device
     assert entry.runtime_data is added_entry[0]
 
     added_yaml: list = []
-    with patch(
-        "custom_components.deadband_filter.sensor.async_setup_reload_service",
-        new=AsyncMock(),
-    ) as mock_reload:
+    with (
+        patch(
+            "custom_components.deadband_filter.sensor.async_setup_reload_service",
+            new=AsyncMock(),
+        ) as mock_reload,
+        patch(
+            "custom_components.deadband_filter.sensor.async_entity_id_to_device",
+            return_value=fake_device,
+        ) as mock_yaml_link,
+    ):
         await async_setup_platform(
             hass,
             {
@@ -627,6 +635,8 @@ async def test_async_setup_entry_and_platform() -> None:
             added_yaml.extend,
         )
     mock_reload.assert_awaited_once()
+    mock_yaml_link.assert_not_called()
     assert len(added_yaml) == 1
     assert added_yaml[0].unique_id is None
+    assert added_yaml[0].device_entry is None
     assert added_yaml[0]._options.mode == MODE_ANY

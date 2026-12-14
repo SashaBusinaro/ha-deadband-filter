@@ -219,6 +219,10 @@ async def async_setup_entry(
         unique_id=entry.entry_id,
         options=options,
     )
+    try:
+        sensor.device_entry = async_entity_id_to_device(hass, source)
+    except KeyError, AttributeError, RuntimeError:
+        sensor.device_entry = None
     entry.runtime_data = sensor
     async_add_entities([sensor])
 
@@ -256,11 +260,6 @@ class DeadbandFilterSensor(RestoreSensor):
         self._attr_unique_id = unique_id
         self._attr_extra_state_attributes = {CONF_SOURCE: source_entity_id}
         self._attr_name = custom_name or resolve_default_name(hass, source_entity_id)
-
-        try:
-            self.device_entry = async_entity_id_to_device(hass, source_entity_id)
-        except KeyError, AttributeError, RuntimeError:
-            self.device_entry = None
 
     def _apply_precision(self, value: float) -> float:
         """Round value according to configured decimal precision."""
