@@ -9,16 +9,18 @@
           "name": "Nome (opzionale)",
           "delta": "Variazione assoluta (delta)",
           "percentage": "Variazione percentuale (%)",
+          "mode": "Modalità combinazione soglie",
           "heartbeat": "Intervallo di heartbeat",
           "precision": "Precisione decimale (opzionale)"
         },
         "data_description": {
           "source": "Il sensore numerico sorgente ad alta frequenza da filtrare.",
           "name": "Nome descrittivo personalizzato. Default: nome sensore sorgente con suffisso 'Filtered'.",
-          "delta": "Variazione assoluta minima necessaria per pubblicare un aggiornamento (es. 40 W).",
+          "delta": "Variazione assoluta minima necessaria per pubblicare un aggiornamento (es. 15 W).",
           "percentage": "Variazione percentuale minima necessaria per pubblicare un aggiornamento (es. 5 per 5%).",
+          "mode": "Come vengono combinate delta e percentuale quando sono entrambe configurate. L'heartbeat agisce sempre in OR.",
           "heartbeat": "Tempo massimo prima di forzare la pubblicazione dello stato (es. 5 minuti).",
-          "precision": "Numero opzionale di cifre decimali a cui arrotondare il valore."
+          "precision": "Numero opzionale di cifre decimali a cui arrotondare il valore (0-10)."
         }
       }
     },
@@ -26,7 +28,8 @@
       "no_filter_criteria": "È necessario configurare almeno uno tra delta, percentuale o heartbeat.",
       "invalid_delta": "Il delta deve essere un numero positivo.",
       "invalid_percentage": "La percentuale deve essere un numero positivo.",
-      "invalid_heartbeat": "L'heartbeat deve essere una durata positiva."
+      "invalid_heartbeat": "L'heartbeat deve essere una durata positiva.",
+      "invalid_precision": "La precisione deve essere un numero intero tra 0 e 10."
     },
     "abort": {
       "already_configured": "Un filtro deadband per questo sensore sorgente è già configurato."
@@ -36,18 +39,20 @@
     "step": {
       "init": {
         "title": "Configura Deadband Filter",
-        "description": "Modifica le soglie di filtro e l'intervallo di heartbeat.",
+        "description": "Modifica le soglie di filtro, la modalità di combinazione e l'intervallo di heartbeat.",
         "data": {
           "delta": "Variazione assoluta (delta)",
           "percentage": "Variazione percentuale (%)",
+          "mode": "Modalità combinazione soglie",
           "heartbeat": "Intervallo di heartbeat",
           "precision": "Precisione decimale (opzionale)"
         },
         "data_description": {
           "delta": "Variazione assoluta minima necessaria per pubblicare un aggiornamento.",
           "percentage": "Variazione percentuale minima necessaria per pubblicare un aggiornamento.",
+          "mode": "Come vengono combinate delta e percentuale quando sono entrambe configurate. L'heartbeat agisce sempre in OR.",
           "heartbeat": "Tempo massimo prima di forzare la pubblicazione dello stato.",
-          "precision": "Numero opzionale di cifre decimali a cui arrotondare il valore."
+          "precision": "Numero opzionale di cifre decimali a cui arrotondare il valore (0-10)."
         }
       }
     },
@@ -55,7 +60,22 @@
       "no_filter_criteria": "È necessario configurare almeno uno tra delta, percentuale o heartbeat.",
       "invalid_delta": "Il delta deve essere un numero positivo.",
       "invalid_percentage": "La percentuale deve essere un numero positivo.",
-      "invalid_heartbeat": "L'heartbeat deve essere una durata positiva."
+      "invalid_heartbeat": "L'heartbeat deve essere una durata positiva.",
+      "invalid_precision": "La precisione deve essere un numero intero tra 0 e 10."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "all": "Tutte le soglie — AND / max(delta, %)",
+        "any": "Almeno una soglia — OR / min(delta, %)"
+      }
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "Ricarica",
+      "description": "Ricarica i sensori deadband_filter dalla configurazione YAML."
     }
   }
 }

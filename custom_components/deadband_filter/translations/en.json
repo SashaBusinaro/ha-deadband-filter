@@ -9,16 +9,18 @@
           "name": "Name (optional)",
           "delta": "Absolute variation (delta)",
           "percentage": "Percentage variation (%)",
+          "mode": "Threshold combination mode",
           "heartbeat": "Heartbeat duration",
           "precision": "Decimal precision (optional)"
         },
         "data_description": {
           "source": "The high-frequency numeric source sensor to filter.",
           "name": "Custom friendly name. Defaults to source name with 'Filtered' suffix.",
-          "delta": "Minimum absolute value change required to publish an update (e.g. 40 W).",
+          "delta": "Minimum absolute value change required to publish an update (e.g. 15 W).",
           "percentage": "Minimum percentage change required to publish an update (e.g. 5 for 5%).",
+          "mode": "How delta and percentage combine when both are set. Heartbeat always triggers independently (OR).",
           "heartbeat": "Maximum time elapsed before forcing a state publication (e.g. 5 minutes).",
-          "precision": "Optional number of decimal places to round values to."
+          "precision": "Optional number of decimal places to round values to (0-10)."
         }
       }
     },
@@ -26,7 +28,8 @@
       "no_filter_criteria": "At least one of delta, percentage, or heartbeat must be configured.",
       "invalid_delta": "Delta must be a positive number.",
       "invalid_percentage": "Percentage must be a positive number.",
-      "invalid_heartbeat": "Heartbeat must be a positive duration."
+      "invalid_heartbeat": "Heartbeat must be a positive duration.",
+      "invalid_precision": "Precision must be an integer between 0 and 10."
     },
     "abort": {
       "already_configured": "A deadband filter for this source sensor is already configured."
@@ -36,18 +39,20 @@
     "step": {
       "init": {
         "title": "Configure Deadband Filter",
-        "description": "Adjust filtering thresholds and heartbeat interval.",
+        "description": "Adjust filtering thresholds, combination mode, and heartbeat interval.",
         "data": {
           "delta": "Absolute variation (delta)",
           "percentage": "Percentage variation (%)",
+          "mode": "Threshold combination mode",
           "heartbeat": "Heartbeat duration",
           "precision": "Decimal precision (optional)"
         },
         "data_description": {
           "delta": "Minimum absolute value change required to publish an update.",
           "percentage": "Minimum percentage change required to publish an update.",
+          "mode": "How delta and percentage combine when both are set. Heartbeat always triggers independently (OR).",
           "heartbeat": "Maximum time elapsed before forcing a state publication.",
-          "precision": "Optional number of decimal places to round values to."
+          "precision": "Optional number of decimal places to round values to (0-10)."
         }
       }
     },
@@ -55,7 +60,22 @@
       "no_filter_criteria": "At least one of delta, percentage, or heartbeat must be configured.",
       "invalid_delta": "Delta must be a positive number.",
       "invalid_percentage": "Percentage must be a positive number.",
-      "invalid_heartbeat": "Heartbeat must be a positive duration."
+      "invalid_heartbeat": "Heartbeat must be a positive duration.",
+      "invalid_precision": "Precision must be an integer between 0 and 10."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "all": "All thresholds — AND / max(delta, %)",
+        "any": "Any threshold — OR / min(delta, %)"
+      }
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "Reload",
+      "description": "Reloads deadband_filter sensors from YAML configuration."
     }
   }
 }
