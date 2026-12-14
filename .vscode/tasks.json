@@ -14,6 +14,12 @@
             "problemMatcher": []
         },
         {
+            "label": "Test",
+            "type": "shell",
+            "command": "scripts/test",
+            "problemMatcher": []
+        },
+        {
             "label": "Run Home Assistant",
             "type": "shell",
             "command": "scripts/develop",

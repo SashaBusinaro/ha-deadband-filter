@@ -21,9 +21,6 @@ updates:
     groups:
       github-actions:
         applies-to: version-updates
-        update-types:
-          - minor
-          - patch
 
   - package-ecosystem: "pip"
     directory: "/"
@@ -41,9 +38,6 @@ updates:
     groups:
       python-dependencies:
         applies-to: version-updates
-        update-types:
-          - minor
-          - patch
 
   - package-ecosystem: "pre-commit"
     directory: "/"
@@ -55,6 +49,3 @@ updates:
     groups:
       pre-commit-dependencies:
         applies-to: version-updates
-        update-types:
-          - minor
-          - patch
